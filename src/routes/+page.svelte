@@ -6,6 +6,8 @@
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { Field, Control, Label, Description, FieldErrors } from 'formsnap';
 	import { schema } from './schema';
+	import { resolve } from '$app/paths';
+	import { DiscordIcon } from '$lib/components/icons';
 
 	async function copyUrl(url: string) {
 		try {
@@ -42,64 +44,82 @@
 			<p class="mt-1 text-xs text-zinc-500">Paste any URL and get a short link instantly.</p>
 		</div>
 
-		<div class="border border-zinc-800 bg-zinc-900 p-6">
-			<form class="flex flex-col gap-4" method="post" use:enhance>
-				<Field {form} name="destination">
-					<Control>
-						{#snippet children({ props })}
-							<Label class="mb-1 block text-xs font-medium tracking-widest text-zinc-400 uppercase"
-								>Destination</Label
-							>
-							<input
-								class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600"
-								type="text"
-								placeholder="https://example.com/long/path"
-								bind:value={$formData.destination}
-								{...props}
-							/>
-						{/snippet}
-					</Control>
-					<div class="mt-1">
-						<Description class="text-xs text-zinc-600"
-							>The destination the short URL will redirect to.</Description
-						>
-						<FieldErrors class="mt-0.5 text-xs text-red-400" />
-					</div>
-				</Field>
-
-				{#if data.user.isAllowedCustomSlugs}
-					<Field {form} name="slug">
+		{#if !data.user.isLoggedIn}
+			<div class="border border-zinc-800 bg-zinc-900 p-6">
+				<p class="text-sm font-medium text-amber-400">
+					Anonymous URL shortening has been disabled due to abuse.
+				</p>
+				<p class="mt-1 text-xs text-zinc-500">Sign in to create short links.</p>
+				<a
+					href={resolve('/api/oauth/discord')}
+					class="btn btn-secondary mt-4 w-full gap-2 text-xs"
+					style="height: 2.25rem;"
+				>
+					<DiscordIcon size="16" />
+					Sign in with Discord
+				</a>
+			</div>
+		{:else}
+			<div class="border border-zinc-800 bg-zinc-900 p-6">
+				<form class="flex flex-col gap-4" method="post" use:enhance>
+					<Field {form} name="destination">
 						<Control>
 							{#snippet children({ props })}
 								<Label
 									class="mb-1 block text-xs font-medium tracking-widest text-zinc-400 uppercase"
-									>Slug <span class="tracking-normal text-zinc-600 normal-case">(optional)</span
-									></Label
+									>Destination</Label
 								>
 								<input
-									class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-40"
+									class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600"
 									type="text"
-									placeholder="my-custom-slug"
-									disabled={!data.user.isAllowedCustomSlugs}
-									bind:value={$formData.slug}
+									placeholder="https://example.com/long/path"
+									bind:value={$formData.destination}
 									{...props}
 								/>
 							{/snippet}
 						</Control>
 						<div class="mt-1">
 							<Description class="text-xs text-zinc-600"
-								>Randomly generated if left empty.</Description
+								>The destination the short URL will redirect to.</Description
 							>
 							<FieldErrors class="mt-0.5 text-xs text-red-400" />
 						</div>
 					</Field>
-				{/if}
 
-				<button class="btn btn-primary mt-2 w-full cursor-pointer" style="height: 2.25rem;"
-					>Create short URL</button
-				>
-			</form>
-		</div>
+					{#if data.user.isAllowedCustomSlugs}
+						<Field {form} name="slug">
+							<Control>
+								{#snippet children({ props })}
+									<Label
+										class="mb-1 block text-xs font-medium tracking-widest text-zinc-400 uppercase"
+										>Slug <span class="tracking-normal text-zinc-600 normal-case">(optional)</span
+										></Label
+									>
+									<input
+										class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-40"
+										type="text"
+										placeholder="my-custom-slug"
+										disabled={!data.user.isAllowedCustomSlugs}
+										bind:value={$formData.slug}
+										{...props}
+									/>
+								{/snippet}
+							</Control>
+							<div class="mt-1">
+								<Description class="text-xs text-zinc-600"
+									>Randomly generated if left empty.</Description
+								>
+								<FieldErrors class="mt-0.5 text-xs text-red-400" />
+							</div>
+						</Field>
+					{/if}
+
+					<button class="btn btn-primary mt-2 w-full cursor-pointer" style="height: 2.25rem;"
+						>Create short URL</button
+					>
+				</form>
+			</div>
+		{/if}
 
 		{#if $message}
 			<div
