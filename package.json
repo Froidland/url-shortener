@@ -45,7 +45,7 @@
 	},
 	"dependencies": {
 		"@internationalized/date": "^3.12.0",
-		"arctic": "^1.9.2",
+		"arctic": "^3.7.0",
 		"bentocache": "^1.6.1",
 		"clsx": "^2.1.1",
 		"dotenv": "^17.3.1",

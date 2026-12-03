@@ -16,7 +16,7 @@ export async function GET({ url, cookies }) {
 
 	let discordTokens;
 	try {
-		discordTokens = await discordAuth.validateAuthorizationCode(code);
+		discordTokens = await discordAuth.validateAuthorizationCode(code, null);
 	} catch (e) {
 		console.error(e);
 		if (e instanceof OAuth2RequestError) error(400, e.message);
@@ -24,7 +24,7 @@ export async function GET({ url, cookies }) {
 	}
 
 	const res = await fetch('https://discord.com/api/users/@me', {
-		headers: { Authorization: `Bearer ${discordTokens.accessToken}` }
+		headers: { Authorization: `Bearer ${discordTokens.accessToken()}` }
 	});
 
 	if (!res.ok) error(500, "Couldn't fetch user data from Discord.");
