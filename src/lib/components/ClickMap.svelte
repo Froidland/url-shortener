@@ -1,3 +1,11 @@
+<script lang="ts" module>
+	import { setWorkerUrl } from 'maplibre-gl';
+	import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+	import { browser } from '$app/env';
+
+	if (browser) setWorkerUrl(workerUrl);
+</script>
+
 <script lang="ts">
 	import {
 		MapLibre,
@@ -7,7 +15,8 @@
 		Popup,
 		FeatureState
 	} from 'svelte-maplibre-gl';
-	import maplibregl from 'maplibre-gl';
+	import { LngLat, type MapGeoJSONFeature } from 'maplibre-gl';
+	import type { FeatureCollection, Geometry } from 'geojson';
 	import { getClicksByCountry } from '#lib/remote/urls.remote.ts';
 
 	type CountryClick = { country: string; count: number };
@@ -23,8 +32,8 @@
 		Object.fromEntries(clicks.map((r: CountryClick) => [r.country.toUpperCase(), r.count]))
 	);
 
-	type CountryCollection = GeoJSON.FeatureCollection<
-		GeoJSON.Geometry,
+	type CountryCollection = FeatureCollection<
+		Geometry,
 		{ iso: string; name: string; clicks?: number }
 	>;
 
@@ -52,8 +61,8 @@
 		});
 	});
 
-	let hoveredFeature = $state.raw<maplibregl.MapGeoJSONFeature | undefined>(undefined);
-	let popupLngLat = $state.raw(new maplibregl.LngLat(0, 0));
+	let hoveredFeature = $state.raw<MapGeoJSONFeature | undefined>(undefined);
+	let popupLngLat = $state.raw(new LngLat(0, 0));
 
 	let sourceId = $derived(slug ?? 'stats-map');
 </script>
