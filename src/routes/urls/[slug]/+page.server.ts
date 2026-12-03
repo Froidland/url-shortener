@@ -1,5 +1,5 @@
 import { db } from '#lib/server/db/index.ts';
-import { clicks, urls } from '#lib/server/db/schema.ts';
+import { clicks } from '#lib/server/db/schema.ts';
 import { and, desc, eq, gte, lte, count, sql } from 'drizzle-orm';
 import { error, redirect } from '@sveltejs/kit';
 

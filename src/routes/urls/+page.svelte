@@ -27,7 +27,7 @@
 
 	{#if totalPages > 1}
 		<div class="mt-4 flex items-center gap-1">
-			{#each Array(totalPages) as _, index}
+			{#each { length: totalPages }, index}
 				<a
 					class="inline-flex h-8 w-8 items-center justify-center border text-xs font-medium transition-colors {currentPage ===
 					index

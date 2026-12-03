@@ -102,7 +102,7 @@
 		</Table.Body>
 	{:else}
 		<Table.Body>
-			{#each data as url}
+			{#each data as url (url.slug)}
 				<Table.Row
 					class="border-b border-zinc-800 bg-zinc-950 transition-colors last:border-b-0 hover:bg-zinc-900"
 				>
@@ -119,6 +119,7 @@
 						<a
 							href={url.destination}
 							target="_blank"
+							rel="external"
 							class="line-clamp-1 inline text-xs break-all text-zinc-400 transition-colors hover:text-zinc-300"
 						>
 							{url.destination}

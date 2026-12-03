@@ -35,17 +35,14 @@
 		};
 	}
 
-	let value = $state<DateRange>(valueFromData());
-
-	$effect(() => {
-		value = valueFromData();
-	});
+	let value = $derived<DateRange>(valueFromData());
 
 	function activePreset(from: string, to: string | null): number | null | undefined {
 		if (from === 'all') return null; // "All" preset
 		const todayIso = toIso(todayCalendar);
 		for (const p of PRESETS) {
 			if (p.days === null) continue;
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const expected = new Date(Date.now() - p.days * 24 * 60 * 60 * 1000);
 			expected.setHours(0, 0, 0, 0);
 			const expectedFrom = expected.toISOString().slice(0, 10);
@@ -59,20 +56,23 @@
 	function applyPreset(days: number | null) {
 		if (days === null) {
 			value = { start: new CalendarDate(2020, 1, 1), end: todayCalendar };
-			goto('?from=all');
+			goto(resolve('/urls/[slug]?from=all', { slug: data.url.slug }));
 		} else {
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const from = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 			from.setHours(0, 0, 0, 0);
 			const fromIso = from.toISOString().slice(0, 10);
 			const toIso_ = toIso(todayCalendar);
 			value = { start: toCalendarDate(fromIso), end: todayCalendar };
-			goto(`?from=${fromIso}&to=${toIso_}`);
+			goto(resolve(`/urls/[slug]?from=${fromIso}&to=${toIso_}`, { slug: data.url.slug }));
 		}
 	}
 
 	function onValueChange(v: DateRange | undefined) {
 		if (!v?.start || !v?.end) return;
-		goto(`?from=${toIso(v.start)}&to=${toIso(v.end)}`);
+		goto(
+			resolve(`/urls/[slug]?from=${toIso(v.start)}&to=${toIso(v.end)}`, { slug: data.url.slug })
+		);
 	}
 </script>
 
@@ -93,6 +93,7 @@
 			<a
 				href={data.url.destination}
 				target="_blank"
+				rel="external"
 				class="mt-0.5 inline text-xs break-all text-zinc-500 transition-colors hover:text-zinc-300"
 			>
 				{data.url.destination}
@@ -101,7 +102,7 @@
 
 		<div class="flex shrink-0 items-center gap-2">
 			<div class="flex items-center gap-px">
-				{#each PRESETS as p}
+				{#each PRESETS as p (p.label)}
 					<button
 						onclick={() => applyPreset(p.days)}
 						class="cursor-pointer border border-zinc-800 px-3 py-1.5 text-xs font-medium transition-colors {currentPreset ===
@@ -212,11 +213,11 @@
 								</DateRangePicker.NextButton>
 							</DateRangePicker.Header>
 
-							{#each months as month}
+							{#each months as month (month.value.toString())}
 								<DateRangePicker.Grid class="w-full border-collapse">
 									<DateRangePicker.GridHead>
 										<DateRangePicker.GridRow class="mb-1 flex">
-											{#each weekdays as day}
+											{#each weekdays as day (day)}
 												<DateRangePicker.HeadCell
 													class="w-8 text-center text-[10px] font-medium text-zinc-600"
 												>
@@ -226,9 +227,9 @@
 										</DateRangePicker.GridRow>
 									</DateRangePicker.GridHead>
 									<DateRangePicker.GridBody>
-										{#each month.weeks as weekDates}
+										{#each month.weeks as weekDates (weekDates[0].toString())}
 											<DateRangePicker.GridRow class="flex">
-												{#each weekDates as date}
+												{#each weekDates as date (date.toString())}
 													<DateRangePicker.Cell {date} month={month.value}>
 														<DateRangePicker.Day
 															class="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center text-xs text-zinc-400 transition-colors

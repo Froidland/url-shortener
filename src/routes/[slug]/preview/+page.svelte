@@ -19,6 +19,7 @@
 		<a
 			href={data.url.destination}
 			target="_blank"
+			rel="external"
 			class="block text-sm break-all text-green-400 underline underline-offset-2 transition-colors hover:text-green-300"
 		>
 			{data.url.destination}
@@ -27,6 +28,7 @@
 			<a
 				href={data.url.destination}
 				target="_blank"
+				rel="external"
 				class="btn inline-flex cursor-pointer btn-primary"
 				style="height: 2.25rem; padding: 0 1rem;"
 			>

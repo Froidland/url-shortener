@@ -78,7 +78,7 @@
 			></div>
 			<div class="flex flex-col items-center gap-3">
 				<div class="flex gap-1">
-					{#each [0, 1, 2] as i}
+					{#each [0, 1, 2] as i (i)}
 						<div
 							class="h-1 w-6 animate-pulse rounded-full bg-zinc-700"
 							style="animation-delay: {i * 150}ms"

@@ -1,5 +1,5 @@
 import { db } from './db';
-import { sessions, users } from './db/schema';
+import { sessions } from './db/schema';
 import { eq } from 'drizzle-orm';
 import { dev } from '$app/env';
 import { randomBytes } from 'crypto';
