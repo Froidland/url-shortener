@@ -52,7 +52,7 @@
 				<p class="mt-1 text-xs text-zinc-500">Sign in to create short links.</p>
 				<a
 					href={resolve('/api/oauth/discord')}
-					class="btn btn-secondary mt-4 w-full gap-2 text-xs"
+					class="mt-4 btn w-full gap-2 btn-secondary text-xs"
 					style="height: 2.25rem;"
 				>
 					<DiscordIcon size="16" />
@@ -67,8 +67,9 @@
 							{#snippet children({ props })}
 								<Label
 									class="mb-1 block text-xs font-medium tracking-widest text-zinc-400 uppercase"
-									>Destination</Label
 								>
+									Destination
+								</Label>
 								<input
 									class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600"
 									type="text"
@@ -79,9 +80,9 @@
 							{/snippet}
 						</Control>
 						<div class="mt-1">
-							<Description class="text-xs text-zinc-600"
-								>The destination the short URL will redirect to.</Description
-							>
+							<Description class="text-xs text-zinc-600">
+								The destination the short URL will redirect to.
+							</Description>
 							<FieldErrors class="mt-0.5 text-xs text-red-400" />
 						</div>
 					</Field>
@@ -92,9 +93,11 @@
 								{#snippet children({ props })}
 									<Label
 										class="mb-1 block text-xs font-medium tracking-widest text-zinc-400 uppercase"
-										>Slug <span class="tracking-normal text-zinc-600 normal-case">(optional)</span
-										></Label
 									>
+										Slug
+										<span class="tracking-normal text-zinc-600 normal-case">(optional)</span>
+									</Label>
+
 									<input
 										class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-40"
 										type="text"
@@ -106,17 +109,17 @@
 								{/snippet}
 							</Control>
 							<div class="mt-1">
-								<Description class="text-xs text-zinc-600"
-									>Randomly generated if left empty.</Description
-								>
+								<Description class="text-xs text-zinc-600">
+									Randomly generated if left empty.
+								</Description>
 								<FieldErrors class="mt-0.5 text-xs text-red-400" />
 							</div>
 						</Field>
 					{/if}
 
-					<button class="btn btn-primary mt-2 w-full cursor-pointer" style="height: 2.25rem;"
-						>Create short URL</button
-					>
+					<button class="mt-2 btn w-full cursor-pointer btn-primary" style="height: 2.25rem;">
+						Create short URL
+					</button>
 				</form>
 			</div>
 		{/if}
@@ -128,7 +131,7 @@
 				<span class="truncate text-xs font-medium text-green-400">{host}/{$message}</span>
 				<button
 					type="button"
-					class="btn btn-primary shrink-0 cursor-pointer text-xs"
+					class="btn shrink-0 cursor-pointer btn-primary text-xs"
 					onclick={() => copyUrl(`${host}/${$message}`)}
 				>
 					Copy

@@ -32,8 +32,10 @@
 					index
 						? 'border-zinc-100 bg-zinc-100 text-zinc-950'
 						: 'border-zinc-800 bg-transparent text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'}"
-					href="/profile?limit={limit}&offset={limit * index}">{index + 1}</a
+					href="/profile?limit={limit}&offset={limit * index}"
 				>
+					{index + 1}
+				</a>
 			{/each}
 		</div>
 	{/if}

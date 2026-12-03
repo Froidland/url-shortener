@@ -86,15 +86,17 @@
 			<a
 				href={resolve('/urls')}
 				class="mb-2 inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
-				>← Back</a
 			>
+				← Back
+			</a>
 			<h1 class="text-base font-medium text-zinc-100">{data.url.slug}</h1>
 			<a
 				href={data.url.destination}
 				target="_blank"
 				class="mt-0.5 inline text-xs break-all text-zinc-500 transition-colors hover:text-zinc-300"
-				>{data.url.destination}</a
 			>
+				{data.url.destination}
+			</a>
 		</div>
 
 		<div class="flex shrink-0 items-center gap-2">
@@ -106,8 +108,9 @@
 						p.days
 							? 'border-zinc-100 bg-zinc-100 text-zinc-950'
 							: 'bg-transparent text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'}"
-						>{p.label}</button
 					>
+						{p.label}
+					</button>
 				{/each}
 			</div>
 
@@ -131,8 +134,9 @@
 										<DateRangePicker.Segment
 											{part}
 											class="rounded-none px-0.5 outline-none focus:bg-zinc-800 focus:text-zinc-100 data-placeholder:text-zinc-700"
-											>{segValue}</DateRangePicker.Segment
 										>
+											{segValue}
+										</DateRangePicker.Segment>
 									{/if}
 								{/each}
 							{/snippet}
@@ -181,8 +185,10 @@
 										stroke="currentColor"
 										stroke-width="2"
 										stroke-linecap="round"
-										stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg
+										stroke-linejoin="round"
 									>
+										<polyline points="15 18 9 12 15 6"></polyline>
+									</svg>
 								</DateRangePicker.PrevButton>
 								<DateRangePicker.Heading
 									class="text-xs font-medium tracking-widest text-zinc-400 uppercase"
@@ -199,8 +205,10 @@
 										stroke="currentColor"
 										stroke-width="2"
 										stroke-linecap="round"
-										stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg
+										stroke-linejoin="round"
 									>
+										<polyline points="9 18 15 12 9 6"></polyline>
+									</svg>
 								</DateRangePicker.NextButton>
 							</DateRangePicker.Header>
 

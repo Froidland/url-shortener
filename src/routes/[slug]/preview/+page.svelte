@@ -27,9 +27,11 @@
 			<a
 				href={data.url.destination}
 				target="_blank"
-				class="btn btn-primary inline-flex cursor-pointer"
-				style="height: 2.25rem; padding: 0 1rem;">Continue &rarr;</a
+				class="btn inline-flex cursor-pointer btn-primary"
+				style="height: 2.25rem; padding: 0 1rem;"
 			>
+				Continue &rarr;
+			</a>
 		</div>
 	</div>
 </div>

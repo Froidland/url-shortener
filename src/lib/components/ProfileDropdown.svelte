@@ -12,7 +12,7 @@
 </script>
 
 <DropdownMenu.Root>
-	<DropdownMenu.Trigger class="btn btn-secondary cursor-pointer gap-1.5 text-xs">
+	<DropdownMenu.Trigger class="btn cursor-pointer gap-1.5 btn-secondary text-xs">
 		<UserCircle size="14" /> <span class="hidden sm:inline">Profile</span>
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content
@@ -21,13 +21,17 @@
 		<a href={resolve('/urls')}>
 			<DropdownMenu.Item
 				class="flex cursor-pointer items-center gap-2.5 border-b border-zinc-800 px-3 py-2.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
-				><FormatListBulletedIcon /> <span class="font-medium">My URLs</span></DropdownMenu.Item
 			>
+				<FormatListBulletedIcon />
+				<span class="font-medium">My URLs</span>
+			</DropdownMenu.Item>
 		</a>
 		<DropdownMenu.Item
 			onclick={handleLogout}
 			class="flex cursor-pointer items-center gap-2.5 px-3 py-2.5 text-xs text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-red-400"
-			><LogOut size="14" /> <span class="font-medium">Log out</span></DropdownMenu.Item
 		>
+			<LogOut size="14" />
+			<span class="font-medium">Log out</span>
+		</DropdownMenu.Item>
 	</DropdownMenu.Content>
 </DropdownMenu.Root>
