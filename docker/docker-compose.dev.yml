@@ -1,0 +1,45 @@
+name: url-shortener-dev
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/dockerfiles/dev.Dockerfile
+    command: sh -c "pnpm install --frozen-lockfile && pnpm exec svelte-kit sync && pnpm db:migrate && exec pnpm dev --host 0.0.0.0"
+    volumes:
+      - ../:/app
+      - node_modules:/app/node_modules
+    ports:
+      - '127.0.0.1:${APP_PORT:-5173}:5173'
+    environment:
+      - PRIVATE_DATABASE_URL=postgres://postgres:postgres@database:5432/${DATABASE_NAME:-url_shortener}
+      - PRIVATE_REDIS_URL=redis://redis:6379
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  database:
+    image: postgres:17-alpine
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:${DATABASE_PORT:-5433}:5432'
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=${DATABASE_NAME:-url_shortener}
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:alpine
+    ports:
+      - '127.0.0.1:${REDIS_PORT:-6380}:6379'
+
+volumes:
+  node_modules:
+  postgres-data:
