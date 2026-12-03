@@ -6,6 +6,8 @@ COPY package.json .
 
 COPY pnpm-lock.yaml .
 
+COPY pnpm-workspace.yaml .
+
 RUN npm install -g pnpm
 
 RUN pnpm install --frozen-lockfile
