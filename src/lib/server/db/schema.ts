@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
-import { index, pgTable } from 'drizzle-orm/pg-core';
+import { index, snakeCase } from 'drizzle-orm/pg-core';
 
-export const users = pgTable('users', (t) => ({
+export const users = snakeCase.table('users', (t) => ({
 	id: t.varchar({ length: 24 }).primaryKey(),
 	discordId: t.varchar({ length: 255 }).notNull(),
 	discordUsername: t.varchar({ length: 255 }).notNull(),
@@ -10,7 +10,7 @@ export const users = pgTable('users', (t) => ({
 	updatedAt: t.timestamp({ mode: 'date' }).default(sql`now()`)
 }));
 
-export const sessions = pgTable('sessions', (t) => ({
+export const sessions = snakeCase.table('sessions', (t) => ({
 	id: t.varchar({ length: 255 }).primaryKey(),
 	userId: t
 		.varchar({ length: 24 })
@@ -19,7 +19,7 @@ export const sessions = pgTable('sessions', (t) => ({
 	expiresAt: t.timestamp().notNull()
 }));
 
-export const urls = pgTable(
+export const urls = snakeCase.table(
 	'urls',
 	(t) => ({
 		slug: t.varchar({ length: 255 }).primaryKey(),
@@ -31,7 +31,7 @@ export const urls = pgTable(
 	(t) => [index('slug_idx').on(t.slug), index('user_id_idx').on(t.userId)]
 );
 
-export const clicks = pgTable(
+export const clicks = snakeCase.table(
 	'clicks',
 	(t) => ({
 		id: t.serial().primaryKey(),

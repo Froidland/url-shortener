@@ -1,0 +1,258 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f2e6fd47-f8ef-49d9-809a-07fdec3c0678",
+  "prevIds": [
+    "ea07cfe3-d1e0-4662-a4cb-538d1ab60326"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "clicks"
+      ],
+      "writes": [
+        "s|tbl|public.clicks",
+        "n|tbl|public.clicks",
+        "e|tbl|public.clicks",
+        "n|rel|public.clicks",
+        "n|type|public.clicks",
+        "n|rel|public.clicks_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "urls",
+        "clicks"
+      ],
+      "writes": [
+        "s|col|public.urls.clicks",
+        "n|col|public.urls.clicks",
+        "e|col|public.urls.clicks"
+      ],
+      "reads": [
+        "n|tbl|public.urls",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "clicks",
+        "url_slug_idx"
+      ],
+      "writes": [
+        "s|idx|public.url_slug_idx",
+        "n|idx|public.url_slug_idx",
+        "e|idx|public.url_slug_idx",
+        "n|rel|public.url_slug_idx"
+      ],
+      "reads": [
+        "n|tbl|public.clicks",
+        "n|sch|public",
+        "n|col|public.clicks.url_slug"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "clicks"
+      ],
+      "writes": [
+        "s|fk|public.clicks.clicks_url_slug_urls_slug_fk",
+        "n|fk|public.clicks.clicks_url_slug_urls_slug_fk",
+        "e|fk|public.clicks.clicks_url_slug_urls_slug_fk",
+        "n|con|public.clicks.clicks_url_slug_urls_slug_fk"
+      ],
+      "reads": [
+        "n|tbl|public.clicks",
+        "n|sch|public",
+        "n|tbl|public.urls",
+        "n|sch|public",
+        "n|col|public.clicks.url_slug",
+        "n|col|public.urls.slug",
+        "e|uniqueness|public.urls.slug"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "clicks",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "url_slug",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "ip",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "country",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "city",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "url_slug_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "url_slug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "clicks_url_slug_urls_slug_fk",
+        "nameExplicit": false,
+        "columns": [
+          "url_slug"
+        ],
+        "schemaTo": "public",
+        "tableTo": "urls",
+        "columnsTo": [
+          "slug"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "clicks",
+        "name": "clicks_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"urls\",\"clicks\"]"
+    }
+  ]
+}
