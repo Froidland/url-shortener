@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import UrlTable from '#lib/components/UrlTable.svelte';
 	import { getUrls } from '#lib/remote/urls.remote.ts';
 
@@ -32,7 +33,7 @@
 					index
 						? 'border-zinc-100 bg-zinc-100 text-zinc-950'
 						: 'border-zinc-800 bg-transparent text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'}"
-					href="/profile?limit={limit}&offset={limit * index}"
+					href={resolve(`/urls?limit=${limit}&offset=${limit * index}`)}
 				>
 					{index + 1}
 				</a>
