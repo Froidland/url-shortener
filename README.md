@@ -25,6 +25,17 @@ npm run dev
 npm run dev -- --open
 ```
 
+## Local development with Docker
+
+`./run.sh` opens a menu for the Docker development stack: the SvelteKit dev server, Postgres, and Redis. It needs [Docker](https://docs.docker.com/get-docker/) and [gum](https://github.com/charmbracelet/gum).
+
+1. Copy `.env.example` to `.env` and fill in the Discord variables. The database and Redis values are ignored inside Docker; the stack points the app at its own containers. Commands run on the host, such as `pnpm db:migrate`, still use the values in `.env`, so run database commands through the menu.
+2. Add `http://localhost:5173/api/oauth/discord/callback` as a redirect URI in the Discord application, and use it as `PRIVATE_DISCORD_REDIRECT_URI`, so signing in works locally.
+3. Optionally copy `docker/.env.example` to `docker/.env` to change the database name or the host ports (app `5173`, Postgres `5433`, Redis `6380`).
+4. Run `./run.sh`.
+
+From the menu you can run the app (it installs dependencies and runs migrations on start), run or generate migrations, open a psql shell, run any pnpm command in the container, reset the local database, export it to `docker/out/`, restore it from a dump there, and rebuild the images. Containers keep running after you leave the menu. Stop them with `docker compose -f docker/docker-compose.dev.yml down`.
+
 ## Building
 
 To create a production version of your app:
