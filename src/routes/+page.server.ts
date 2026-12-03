@@ -22,11 +22,22 @@ export const actions = {
 	default: async ({ locals, request }) => {
 		const form = await superValidate(request, zod4(schema));
 
+		if (!locals.user) {
+			return fail(401, {
+				form: {
+					...form,
+					errors: {
+						destination: ['Anonymous URL shortening is disabled due to abuse. Please sign in.']
+					}
+				}
+			});
+		}
+
 		if (!form.valid) {
 			return fail(400, { form });
 		}
 
-		if (!locals.user?.isAllowedCustomSlugs && form.data.slug !== '') {
+		if (!locals.user.isAllowedCustomSlugs && form.data.slug !== '') {
 			return fail(403, {
 				form: { ...form, errors: { slug: ['Your account is not allowed to use custom slugs.'] } }
 			});
@@ -44,7 +55,7 @@ export const actions = {
 			await db.insert(urls).values({
 				slug,
 				destination: form.data.destination,
-				userId: locals.user?.id
+				userId: locals.user.id
 			});
 		} catch (err) {
 			// @ts-expect-error yes yes I know err is of type unknown
