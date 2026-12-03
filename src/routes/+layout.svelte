@@ -1,10 +1,10 @@
 <script lang="ts">
 	import '../app.css';
 	import type { LayoutServerData } from './$types';
-	import { DiscordIcon, Home } from '$lib/components/icons';
+	import { DiscordIcon, Home } from '#lib/components/icons/index.ts';
 	import { Toaster } from 'svelte-sonner';
 	import { Tooltip } from 'bits-ui';
-	import ProfileDropdown from '$lib/components/ProfileDropdown.svelte';
+	import ProfileDropdown from '#lib/components/ProfileDropdown.svelte';
 	import { navigating } from '$app/state';
 	import { resolve } from '$app/paths';
 
@@ -43,7 +43,7 @@
 				</div>
 				<div class="flex items-center gap-2">
 					{#if !data.user.isLoggedIn}
-						<a href={resolve('/api/oauth/discord')} class="btn gap-2 btn-secondary text-xs">
+						<a href={resolve('api/oauth/discord')} class="btn gap-2 btn-secondary text-xs">
 							<DiscordIcon size="16" />
 							<span class="hidden sm:inline">Sign in with Discord</span>
 							<span class="sm:hidden">Sign in</span>

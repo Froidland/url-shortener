@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { error } from '@sveltejs/kit';
 
 export async function load({ params }) {
@@ -13,15 +13,11 @@ export async function load({ params }) {
 	} catch (err) {
 		console.log(err);
 
-		error(500, {
-			message: 'An error occurred while trying to fetch the URL.'
-		});
+		error(500, 'An error occurred while trying to fetch the URL.');
 	}
 
 	if (!url) {
-		error(404, {
-			message: 'The URL you are looking for does not exist.'
-		});
+		error(404, 'The URL you are looking for does not exist.');
 	}
 
 	return {

@@ -1,5 +1,5 @@
 import { getRequestEvent, command } from '$app/server';
-import { invalidateSession, createBlankSessionCookie } from '$lib/server/auth';
+import { invalidateSession, createBlankSessionCookie } from '#lib/server/auth.ts';
 import { error } from '@sveltejs/kit';
 
 export const logout = command(async () => {

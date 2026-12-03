@@ -1,9 +1,9 @@
 import { getRequestEvent, query, command } from '$app/server';
-import { db } from '$lib/server/db';
-import { cache } from '$lib/server/cache';
+import { db } from '#lib/server/db/index.ts';
+import { cache } from '#lib/server/cache.ts';
 import { and, desc, eq, isNull, count, sql, gte } from 'drizzle-orm';
 import { error, redirect } from '@sveltejs/kit';
-import { clicks, urls } from '$lib/server/db/schema';
+import { clicks, urls } from '#lib/server/db/schema.ts';
 
 import { z } from 'zod/v4';
 

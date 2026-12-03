@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Charts from './Charts.svelte';
-	import ClickMap from '$lib/components/ClickMap.svelte';
+	import ClickMap from '#lib/components/ClickMap.svelte';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { DateRangePicker } from 'bits-ui';
@@ -84,7 +84,7 @@
 	<div class="flex items-start justify-between gap-4">
 		<div>
 			<a
-				href={resolve('/urls')}
+				href={resolve('urls')}
 				class="mb-2 inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
 			>
 				← Back

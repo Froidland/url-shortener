@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db';
-import { clicks } from '$lib/server/db/schema.js';
-import { cache } from '$lib/server/cache';
+import { db } from '#lib/server/db/index.ts';
+import { clicks } from '#lib/server/db/schema.js';
+import { cache } from '#lib/server/cache.ts';
 import { error } from '@sveltejs/kit';
 
 export async function GET({ params, request }) {
@@ -22,9 +22,7 @@ export async function GET({ params, request }) {
 	});
 
 	if (!destination) {
-		error(404, {
-			message: 'The URL you are looking for does not exist.'
-		});
+		error(404, 'The URL you are looking for does not exist.');
 	}
 
 	db.insert(clicks)

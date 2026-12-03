@@ -8,7 +8,7 @@
 		FeatureState
 	} from 'svelte-maplibre-gl';
 	import maplibregl from 'maplibre-gl';
-	import { getClicksByCountry } from '$lib/remote/urls.remote';
+	import { getClicksByCountry } from '#lib/remote/urls.remote.ts';
 
 	type CountryClick = { country: string; count: number };
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Trash2, BarChart2 } from '$lib/components/icons';
-	import * as Table from '$lib/components/ui/table';
-	import { deleteUrl } from '$lib/remote/urls.remote';
+	import { Trash2, BarChart2 } from '#lib/components/icons/index.ts';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import { deleteUrl } from '#lib/remote/urls.remote.ts';
 	import { resolve } from '$app/paths';
 	import { toast } from 'svelte-sonner';
 	import Tooltip from './Tooltip.svelte';

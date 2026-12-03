@@ -1,7 +1,7 @@
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { randomInt } from 'crypto';
-import { db } from '$lib/server/db';
-import { urls } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { urls } from '#lib/server/db/schema.ts';
 import { schema } from './schema.js';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

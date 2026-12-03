@@ -3,7 +3,7 @@
 	import { LogOut, UserCircle } from './icons';
 	import FormatListBulletedIcon from './icons/FormatListBulletedIcon.svelte';
 	import { resolve } from '$app/paths';
-	import { logout } from '$lib/remote/auth.remote';
+	import { logout } from '#lib/remote/auth.remote.ts';
 
 	async function handleLogout() {
 		await logout();
@@ -18,7 +18,7 @@
 	<DropdownMenu.Content
 		class="z-10 mt-1 w-48 border border-zinc-800 bg-zinc-950 p-0 shadow-2xl shadow-black/60"
 	>
-		<a href={resolve('/urls')}>
+		<a href={resolve('urls')}>
 			<DropdownMenu.Item
 				class="flex cursor-pointer items-center gap-2.5 border-b border-zinc-800 px-3 py-2.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
 			>

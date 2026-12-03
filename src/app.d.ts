@@ -1,6 +1,6 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
-import type { SessionUser, Session } from '$lib/server/auth';
+import type { SessionUser, Session } from '#lib/server/auth.ts';
 
 declare global {
 	namespace App {

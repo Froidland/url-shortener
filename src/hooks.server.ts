@@ -1,10 +1,11 @@
+import type { Handle } from '@sveltejs/kit/hooks';
+
 import {
 	SESSION_COOKIE_NAME,
 	validateSession,
 	createSessionCookie,
 	createBlankSessionCookie
-} from '$lib/server/auth';
-import type { Handle } from '@sveltejs/kit';
+} from '#lib/server/auth.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const sessionId = event.cookies.get(SESSION_COOKIE_NAME);

@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/index.js';
-import { users } from '$lib/server/db/schema.js';
-import { discordAuth, createSession, createSessionCookie } from '$lib/server/auth.js';
+import { db } from '#lib/server/db/index.js';
+import { users } from '#lib/server/db/schema.js';
+import { discordAuth, createSession, createSessionCookie } from '#lib/server/auth.js';
 import { error, redirect } from '@sveltejs/kit';
 import { OAuth2RequestError } from 'arctic';
 import { randomBytes } from 'crypto';

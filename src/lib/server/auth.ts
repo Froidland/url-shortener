@@ -1,10 +1,15 @@
 import { db } from './db';
 import { sessions, users } from './db/schema';
 import { eq } from 'drizzle-orm';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { randomBytes } from 'crypto';
 import { Discord } from 'arctic';
-import { env } from '$env/dynamic/private';
+
+import {
+	PRIVATE_DISCORD_CLIENT_ID,
+	PRIVATE_DISCORD_CLIENT_SECRET,
+	PRIVATE_DISCORD_REDIRECT_URI
+} from '$app/env/private';
 
 export const SESSION_COOKIE_NAME = 'auth_session';
 
@@ -103,7 +108,7 @@ export function createBlankSessionCookie() {
 }
 
 export const discordAuth = new Discord(
-	env.PRIVATE_DISCORD_CLIENT_ID,
-	env.PRIVATE_DISCORD_CLIENT_SECRET,
-	env.PRIVATE_DISCORD_REDIRECT_URI
+	PRIVATE_DISCORD_CLIENT_ID,
+	PRIVATE_DISCORD_CLIENT_SECRET,
+	PRIVATE_DISCORD_REDIRECT_URI
 );

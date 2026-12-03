@@ -1,5 +1,5 @@
-import { dev } from '$app/environment';
-import { discordAuth } from '$lib/server/auth.js';
+import { dev } from '$app/env';
+import { discordAuth } from '#lib/server/auth.js';
 import { redirect } from '@sveltejs/kit';
 import { generateState } from 'arctic';
 
@@ -17,5 +17,5 @@ export async function GET({ cookies }) {
 		sameSite: 'lax'
 	});
 
-	redirect(302, url);
+	redirect(302, url, { external: ['https://discord.com'] });
 }

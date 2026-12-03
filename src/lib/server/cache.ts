@@ -1,10 +1,10 @@
 import { BentoCache, bentostore } from 'bentocache';
 import { memoryDriver } from 'bentocache/drivers/memory';
 import { redisDriver } from 'bentocache/drivers/redis';
-import { env } from '$env/dynamic/private';
+import { PRIVATE_REDIS_URL } from '$app/env/private';
 import Redis from 'ioredis';
 
-const cacheRedis = new Redis(env.PRIVATE_REDIS_URL, { lazyConnect: true });
+const cacheRedis = new Redis(PRIVATE_REDIS_URL, { lazyConnect: true });
 
 export const cache = new BentoCache({
 	default: 'multitier',

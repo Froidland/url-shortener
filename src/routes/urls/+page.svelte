@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import UrlTable from '$lib/components/UrlTable.svelte';
-	import { getUrls } from '$lib/remote/urls.remote';
+	import UrlTable from '#lib/components/UrlTable.svelte';
+	import { getUrls } from '#lib/remote/urls.remote.ts';
 
 	let limit = $derived(Number(page.url.searchParams.get('limit')) || 10);
 	let offset = $derived(Number(page.url.searchParams.get('offset')) || 0);

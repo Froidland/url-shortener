@@ -7,7 +7,7 @@
 	import { Field, Control, Label, Description, FieldErrors } from 'formsnap';
 	import { schema } from './schema';
 	import { resolve } from '$app/paths';
-	import { DiscordIcon } from '$lib/components/icons';
+	import { DiscordIcon } from '#lib/components/icons/index.ts';
 
 	async function copyUrl(url: string) {
 		try {
@@ -51,7 +51,7 @@
 				</p>
 				<p class="mt-1 text-xs text-zinc-500">Sign in to create short links.</p>
 				<a
-					href={resolve('/api/oauth/discord')}
+					href={resolve('api/oauth/discord')}
 					class="mt-4 btn w-full gap-2 btn-secondary text-xs"
 					style="height: 2.25rem;"
 				>
