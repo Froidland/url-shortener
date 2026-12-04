@@ -36,6 +36,16 @@ npm run dev -- --open
 
 From the menu you can run the app (it installs dependencies and runs migrations on start), run or generate migrations, open a psql shell, run any pnpm command in the container, reset the local database, export it to `docker/out/`, restore it from a dump there, and rebuild the images. Containers keep running after you leave the menu. Stop them with `docker compose -f docker/docker-compose.dev.yml down`.
 
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes to `master`:
+
+- `pnpm install --frozen-lockfile`
+- `pnpm lint`
+- `pnpm check`
+- `pnpm build`
+- `drizzle-kit check` and a `drizzle-kit generate` dry run that fails if the schema has changes without a migration
+
 ## Building
 
 To create a production version of your app:
