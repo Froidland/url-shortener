@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 COMPOSE_FILE=docker/docker-compose.dev.yml
 DUMPS_DIR=docker/out
-SERVICES=(app database redis)
+SERVICES=(app database valkey)
 MENU=(
 	'Run app'
 	'Run migrations'
