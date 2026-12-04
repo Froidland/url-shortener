@@ -2,6 +2,7 @@ import { fail, message, superValidate } from 'sveltekit-superforms';
 import { randomInt } from 'crypto';
 import { db } from '#lib/server/db/index.ts';
 import { urls } from '#lib/server/db/schema.ts';
+import { can } from '#lib/server/permissions.ts';
 import { schema } from './schema.js';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
@@ -37,7 +38,16 @@ export const actions = {
 			return fail(400, { form });
 		}
 
-		if (!locals.user.isAllowedCustomSlugs && form.data.slug !== '') {
+		if (!can(locals.user, 'create_urls')) {
+			return fail(403, {
+				form: {
+					...form,
+					errors: { destination: ['Your account has been banned from creating URLs.'] }
+				}
+			});
+		}
+
+		if (!can(locals.user, 'use_custom_slugs') && form.data.slug !== '') {
 			return fail(403, {
 				form: { ...form, errors: { slug: ['Your account is not allowed to use custom slugs.'] } }
 			});

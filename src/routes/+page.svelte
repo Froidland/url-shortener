@@ -59,6 +59,13 @@
 					Sign in with Discord
 				</a>
 			</div>
+		{:else if data.user.isBanned}
+			<div class="border border-zinc-800 bg-zinc-900 p-6">
+				<p class="text-sm font-medium text-red-400">Your account has been banned.</p>
+				<p class="mt-1 text-xs text-zinc-500">
+					You can no longer create short links, and your existing links have been removed.
+				</p>
+			</div>
 		{:else}
 			<div class="border border-zinc-800 bg-zinc-900 p-6">
 				<form class="flex flex-col gap-4" method="post" use:enhance>
@@ -87,7 +94,7 @@
 						</div>
 					</Field>
 
-					{#if data.user.isAllowedCustomSlugs}
+					{#if data.user.canUseCustomSlugs}
 						<Field {form} name="slug">
 							<Control>
 								{#snippet children({ props })}
@@ -102,7 +109,7 @@
 										class="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition-colors outline-none placeholder:text-zinc-700 focus:border-zinc-600 disabled:cursor-not-allowed disabled:opacity-40"
 										type="text"
 										placeholder="my-custom-slug"
-										disabled={!data.user.isAllowedCustomSlugs}
+										disabled={!data.user.canUseCustomSlugs}
 										bind:value={$formData.slug}
 										{...props}
 									/>

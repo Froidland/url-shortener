@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { dev } from '$app/env';
 import { randomBytes } from 'crypto';
 import { Discord } from 'arctic';
+import type { Role } from './permissions';
 
 import {
 	PRIVATE_DISCORD_CLIENT_ID,
@@ -20,7 +21,8 @@ export type SessionUser = {
 	id: string;
 	discordId: string;
 	discordUsername: string;
-	isAllowedCustomSlugs: boolean;
+	role: Role;
+	isBanned: boolean;
 };
 
 export type Session = {
@@ -82,7 +84,8 @@ export async function validateSession(
 			id: user.id,
 			discordId: user.discordId,
 			discordUsername: user.discordUsername,
-			isAllowedCustomSlugs: user.isAllowedCustomSlugs
+			role: user.role,
+			isBanned: user.isBanned
 		}
 	};
 }

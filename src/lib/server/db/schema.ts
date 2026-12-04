@@ -1,10 +1,14 @@
 import { sql } from 'drizzle-orm';
-import { index, snakeCase } from 'drizzle-orm/pg-core';
+import { index, pgEnum, snakeCase } from 'drizzle-orm/pg-core';
+
+export const userRole = pgEnum('user_role', ['user', 'trusted', 'admin']);
 
 export const users = snakeCase.table('users', (t) => ({
 	id: t.varchar({ length: 24 }).primaryKey(),
 	discordId: t.varchar({ length: 255 }).notNull(),
 	discordUsername: t.varchar({ length: 255 }).notNull(),
+	role: userRole().default('user').notNull(),
+	isBanned: t.boolean().default(false).notNull(),
 	isAllowedCustomSlugs: t.boolean().default(false).notNull(),
 	createdAt: t.timestamp({ mode: 'date' }).notNull().defaultNow(),
 	updatedAt: t.timestamp({ mode: 'date' }).default(sql`now()`)
