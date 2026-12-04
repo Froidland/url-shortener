@@ -6,25 +6,7 @@
 	import { resolve } from '$app/paths';
 	import { toast } from 'svelte-sonner';
 	import Tooltip from './Tooltip.svelte';
-
-	const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
-
-	function fromNow(date: Date): string {
-		const seconds = Math.round((date.getTime() - Date.now()) / 1000);
-		const units: [Intl.RelativeTimeFormatUnit, number][] = [
-			['year', 60 * 60 * 24 * 365],
-			['month', 60 * 60 * 24 * 30],
-			['week', 60 * 60 * 24 * 7],
-			['day', 60 * 60 * 24],
-			['hour', 60 * 60],
-			['minute', 60],
-			['second', 1]
-		];
-		for (const [unit, threshold] of units) {
-			if (Math.abs(seconds) >= threshold) return rtf.format(Math.round(seconds / threshold), unit);
-		}
-		return 'just now';
-	}
+	import { fromNow } from '#lib/utils.ts';
 
 	async function deleteEntry(slug: string) {
 		toast.promise(deleteUrl({ slug }), {
