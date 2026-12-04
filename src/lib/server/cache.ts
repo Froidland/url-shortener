@@ -1,6 +1,6 @@
 import { BentoCache, bentostore } from 'bentocache';
 import { memoryDriver } from 'bentocache/drivers/memory';
-import { redisDriver } from 'bentocache/drivers/redis';
+import { redisBusDriver, redisDriver } from 'bentocache/drivers/redis';
 import { PRIVATE_REDIS_URL } from '$app/env/private';
 import Redis from 'ioredis';
 
@@ -14,5 +14,6 @@ export const cache = new BentoCache({
 		multitier: bentostore()
 			.useL1Layer(memoryDriver({ maxSize: '20mb' }))
 			.useL2Layer(redisDriver({ connection: cacheRedis }))
+			.useBus(redisBusDriver({ connection: cacheRedis }))
 	}
 });
