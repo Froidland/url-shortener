@@ -8,3 +8,7 @@ docker/out
 .github
 docker
 *.md
+deploy.sh
+rollback.sh
+docker-compose.deploy.yml
+Caddyfile

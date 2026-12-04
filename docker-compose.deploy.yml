@@ -1,0 +1,61 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+x-app: &app
+  image: ${IMAGE:?IMAGE must be set}
+  restart: unless-stopped
+  logging: *logging
+  env_file:
+    - .env
+  environment:
+    PRIVATE_REDIS_URL: redis://valkey:6379
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  healthcheck:
+    test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/health']
+    interval: 5s
+    timeout: 5s
+    retries: 12
+    start_period: 10s
+  depends_on:
+    valkey:
+      condition: service_healthy
+
+services:
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    logging: *logging
+    volumes:
+      - valkey-data:/data
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app-blue:
+    <<: *app
+
+  app-green:
+    <<: *app
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - '127.0.0.1:4001:80'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy/conf.d:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  valkey-data:
+  caddy-data:
+  caddy-config:

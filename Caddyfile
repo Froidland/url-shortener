@@ -1,0 +1,12 @@
+{
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	reverse_proxy {
+		import /etc/caddy/conf.d/upstream.caddy
+		header_up X-Forwarded-For {client_ip}
+	}
+}
