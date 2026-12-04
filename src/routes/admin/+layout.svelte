@@ -9,7 +9,10 @@
 
 	let { children }: Props = $props();
 
-	const tabs = [{ route: '/admin', label: 'URLs' }] as const;
+	const tabs = [
+		{ route: '/admin', label: 'URLs' },
+		{ route: '/admin/users', label: 'Users' }
+	] as const;
 </script>
 
 <div>

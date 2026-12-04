@@ -85,6 +85,28 @@ Once this works, Postgres no longer needs to be reachable from the internet; you
 
 First deploy: `deploy.sh` removes the container started by `docker-run.sh` (named `url-shortener`) right before the stack's Caddy takes over `127.0.0.1:4001`, so expect a few seconds of downtime once. Any Redis container from that setup is left alone; remove it once the new stack is live. Production's migration history was recorded by drizzle-kit 0.x; the first `drizzle-kit migrate` from drizzle 1.0 upgrades that table in place without re-running migrations. To check beforehand, run `select id, hash, created_at from "./src/lib/server/db/schema.ts".migrations` read-only against production and confirm it lists three rows.
 
+## Admin
+
+Every user has a role, stored in `users.role`, and permissions are granted per role in `src/lib/server/permissions.ts`:
+
+- `user` (the default for new sign-ins): create short URLs.
+- `trusted`: also choose a custom slug. Users who had `is_allowed_custom_slugs` set were migrated to `trusted`.
+- `admin`: also use the admin area at `/admin`, which lists every URL with search and filters, and `/admin/users`, which manages users and their roles. The area returns 404 to everyone else, and its remote functions return 403.
+
+Banning is separate from the role (`users.is_banned`), so unbanning restores whatever the user could do before. A banned user loses every permission above, so they can't create URLs; if they sign in again they only see a notice that they're banned. Banning someone signs them out, soft-deletes all of their active URLs, and evicts those links from the cache, so they stop redirecting right away. Unbanning does not restore the deleted URLs. Admins can't ban themselves or other admins, and can't change their own role, so demote an admin first if they need to be banned.
+
+Role and ban changes apply on the user's next request; they don't need to sign in again.
+
+The first admin has to be promoted with SQL. On the VPS, run `sudo -u postgres psql -d url-shortener` and then:
+
+```sql
+update users set role = 'admin' where discord_id = '<your Discord user ID>';
+```
+
+Your Discord user ID is under User Settings, Advanced, with Developer Mode on: right-click your name and choose Copy User ID. After that, promote other admins from `/admin/users`.
+
+`users.is_allowed_custom_slugs` is no longer read. It stays in the schema so the previous blue/green color keeps working during a deploy and after a rollback. Drop it in a later release, once this one is live.
+
 ## Building
 
 To create a production version of your app:
