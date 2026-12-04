@@ -48,7 +48,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes to 
 
 ## Deployment
 
-Pushes to `master` that pass CI build a SHA-tagged image, push it to GHCR, and deploy it to the VPS over Tailscale and SSH (`.github/workflows/deploy.yml`). The job writes the server's `.env` from Doppler (project `url-shortener`, config `prd`) and runs `deploy.sh` in the app directory.
+Pushes to `master` that pass CI build a SHA-tagged image, push it to GHCR, and deploy it to the VPS over Tailscale and SSH (`.github/workflows/deploy.yml`). The job writes the server's `.env` from Doppler (project `url-shortener`, config `prd`) and runs `deploy.sh` in the app directory. To deploy the current `master` without pushing, run the workflow manually from the Actions tab or with `gh workflow run deploy.yml --ref master`; manual runs skip CI, and runs from any other branch are skipped.
 
 Deploys are blue/green with zero downtime (`deploy.sh` on the server):
 
