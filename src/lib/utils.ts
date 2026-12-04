@@ -5,6 +5,15 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
+export function withSearchParams(
+	current: Iterable<[string, string]>,
+	changes: Record<string, string | null>
+): string {
+	const params = { ...Object.fromEntries(current), ...changes };
+	const entries = Object.entries(params).filter((entry): entry is [string, string] => !!entry[1]);
+	return new URLSearchParams(entries).toString();
+}
+
 const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 export function fromNow(date: Date): string {

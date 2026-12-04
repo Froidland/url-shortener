@@ -49,7 +49,7 @@
 							<span class="sm:hidden">Sign in</span>
 						</a>
 					{:else}
-						<ProfileDropdown />
+						<ProfileDropdown isAdmin={data.user.isAdmin} />
 					{/if}
 				</div>
 			</div>

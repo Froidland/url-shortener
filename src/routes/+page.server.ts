@@ -7,7 +7,7 @@ import { schema } from './schema.js';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
 const SLUG_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-const DISALLOWED_SLUGS = ['api', 'profile'];
+const DISALLOWED_SLUGS = ['api', 'profile', 'admin'];
 
 function generateRandomString(length: number, alphabet: string): string {
 	return Array.from({ length }, () => alphabet[randomInt(alphabet.length)]).join('');

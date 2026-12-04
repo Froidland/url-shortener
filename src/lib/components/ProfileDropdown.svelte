@@ -1,9 +1,15 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import { LogOut, UserCircle } from './icons';
+	import { LogOut, Shield, UserCircle } from './icons';
 	import FormatListBulletedIcon from './icons/FormatListBulletedIcon.svelte';
 	import { resolve } from '$app/paths';
 	import { logout } from '#lib/remote/auth.remote.ts';
+
+	type Props = {
+		isAdmin: boolean;
+	};
+
+	let { isAdmin }: Props = $props();
 
 	async function handleLogout() {
 		await logout();
@@ -26,6 +32,16 @@
 				<span class="font-medium">My URLs</span>
 			</DropdownMenu.Item>
 		</a>
+		{#if isAdmin}
+			<a href={resolve('/admin')}>
+				<DropdownMenu.Item
+					class="flex cursor-pointer items-center gap-2.5 border-b border-zinc-800 px-3 py-2.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
+				>
+					<Shield size="14" />
+					<span class="font-medium">Admin</span>
+				</DropdownMenu.Item>
+			</a>
+		{/if}
 		<DropdownMenu.Item
 			onclick={handleLogout}
 			class="flex cursor-pointer items-center gap-2.5 px-3 py-2.5 text-xs text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-red-400"
