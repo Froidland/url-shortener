@@ -4,3 +4,7 @@ node_modules
 build
 .svelte-kit
 docker/out
+.git
+.github
+docker
+*.md
